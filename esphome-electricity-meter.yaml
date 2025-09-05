@@ -1,0 +1,63 @@
+esphome:
+  name: electricity-meter
+  friendly_name: Electricity meter
+
+esp32:
+  board: firebeetle32
+
+api:
+  encryption:
+    key: "QaWGfwqeLZm04h45yqsGxLOIiHXbTg1yVgZm6aw2lkM="
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+ota:
+  platform: esphome
+
+web_server:
+  port: 80
+
+logger:
+  baud_rate: 0
+  level: INFO
+
+external_components:
+  - source:
+      type: "local"
+      path: "./custom_components"
+    components: [han_parser]
+
+uart:
+  id: uart_bus
+  tx_pin: GPIO1
+  rx_pin: GPIO3
+  baud_rate: 115200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+sensor:
+  - platform: han_parser
+    uart_id: uart_bus
+    power:
+      name: "Power"
+    net_power:
+      name: "Net Power"
+    import_energy:
+      name: "Import Energy"
+    export_energy:
+      name: "Export Energy"
+    voltage_l1:
+      name: "Voltage L1"
+    voltage_l2:
+      name: "Voltage L2"
+    voltage_l3:
+      name: "Voltage L3"
+    current_l1:
+      name: "Current L1"
+    current_l2:
+      name: "Current L2"
+    current_l3:
+      name: "Current L3"
